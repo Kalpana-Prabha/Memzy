@@ -1,0 +1,409 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --ig-gradient: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    --ig-blue: #0095f6;
+    --ig-blue-hover: #1877f2;
+    --ig-red: #ed4956;
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --surface2: #efefef;
+    --text: #262626;
+    --muted: #8e8e8e;
+    --border: #dbdbdb;
+    --success: #00ba7c;
+    --danger: #ed4956;
+    --radius: 8px;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--ig-blue); text-decoration: none; font-weight: 600; }
+a:hover { color: var(--ig-blue-hover); }
+
+.container { max-width: 470px; margin: 0 auto; padding: 1rem 1rem 2rem; }
+
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; }
+
+/* ── Nav (Instagram-style top bar) ── */
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: "Segoe UI", cursive, var(--font);
+    font-size: 1.45rem;
+    font-weight: 700;
+    font-style: italic;
+    background: var(--ig-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.nav-links a {
+    color: var(--text);
+    font-weight: 600;
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+}
+
+.nav-links a:hover {
+    color: var(--ig-blue);
+    background: transparent;
+}
+
+/* ── Hero / Landing ── */
+.hero {
+    text-align: center;
+    padding: 3rem 1rem;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    margin-bottom: 0.75rem;
+    background: var(--ig-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero p { color: var(--muted); margin: 0 auto 1.5rem; font-size: 0.95rem; }
+
+/* ── Buttons ── */
+.btn {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    font-family: var(--font);
+    cursor: pointer;
+    background: var(--ig-blue);
+    color: #fff;
+    transition: background 0.15s, opacity 0.15s;
+}
+
+.btn:hover {
+    background: var(--ig-blue-hover);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#submitBtn {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--ig-blue);
+    border: 1px solid var(--ig-blue);
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 149, 246, 0.08);
+}
+
+/* ── Cards (Instagram post style) ── */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+}
+
+.card:not(.meme-card) {
+    padding: 1rem;
+}
+
+.meme-card {
+    padding: 0;
+}
+
+.meme-card .meme-meta,
+.meme-card > p,
+.meme-card .reactions,
+.meme-card .remix-chain {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+}
+
+.meme-card .meme-meta {
+    padding-top: 0.75rem;
+}
+
+.meme-card .reactions {
+    padding-bottom: 0.85rem;
+}
+
+.meme-card img {
+    width: 100%;
+    display: block;
+    background: #000;
+}
+
+.meme-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 0.35rem;
+    font-size: 0.85rem;
+}
+
+.meme-meta strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.meme-meta span {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+/* ── Reactions (Instagram-like) ── */
+.reactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    align-items: center;
+}
+
+.reaction-btn {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    border-radius: 4px;
+    padding: 0.35rem 0.5rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: var(--font);
+    font-weight: 600;
+    transition: opacity 0.15s;
+}
+
+.reaction-btn:hover {
+    opacity: 0.6;
+}
+
+.reaction-btn.active {
+    color: var(--ig-red);
+}
+
+a.reaction-btn {
+    color: var(--ig-blue);
+    font-weight: 600;
+}
+
+/* ── Forms ── */
+.form-group { margin-bottom: 0.85rem; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 0.9rem;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--muted);
+    background: var(--surface);
+}
+
+.auth-box {
+    max-width: 350px;
+    margin: 2rem auto;
+}
+
+.auth-box .card {
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+/* ── Alerts ── */
+.alert {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background: #fef2f2;
+    color: var(--danger);
+    border: 1px solid #fecaca;
+}
+
+.alert-success {
+    background: #f0fdf4;
+    color: var(--success);
+    border: 1px solid #bbf7d0;
+}
+
+/* ── Grid / Templates ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+@media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.5rem;
+}
+
+.template-thumb {
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--surface2);
+}
+
+.template-thumb:hover { border-color: var(--border); }
+
+.template-thumb.selected {
+    border-color: var(--ig-blue);
+}
+
+.template-thumb img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+}
+
+.editor-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+#memeCanvas {
+    width: 100%;
+    max-width: 470px;
+    border-radius: var(--radius);
+    background: #000;
+    border: 1px solid var(--border);
+}
+
+/* ── Badge ── */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+/* ── Battles ── */
+.battle-leaderboard { display: grid; gap: 0.75rem; }
+
+.battle-entry {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+}
+
+.battle-entry img {
+    width: 80px;
+    border-radius: 6px;
+}
+
+.remix-chain {
+    font-size: 0.8rem;
+    color: var(--ig-blue);
+    margin: 0.25rem 0.85rem 0;
+    padding-bottom: 0.5rem;
+}
+
+/* ── Feature cards ── */
+.feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 500px) { .feature-list { grid-template-columns: 1fr; } }
+
+.feature-list .card {
+    padding: 1rem;
+    text-align: left;
+}
+
+.feature-list .card h3 {
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+    color: var(--text);
+}
+
+.feature-list .card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+/* ── Page titles ── */
+.container > h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text);
+    text-align: center;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}

@@ -1,0 +1,7 @@
+jdbc.url=jdbc:mysql://localhost:3306/memeverse?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+jdbc.username=root
+jdbc.password=YOUR_MYSQL_PASSWORD_HERE
+jdbc.driver=com.mysql.cj.jdbc.Driver
+
+upload.basePath=uploads
+session.maxInactiveMinutes=60

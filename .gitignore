@@ -1,0 +1,23 @@
+# Build
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets — never commit real DB password
+src/main/resources/db.properties
+
+# Optional: large uploaded memes (keep folder with .gitkeep)
+src/main/webapp/uploads/memes/*
+!src/main/webapp/uploads/memes/.gitkeep
+src/main/webapp/uploads/templates/*
+!src/main/webapp/uploads/templates/.gitkeep
